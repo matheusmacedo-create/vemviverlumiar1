@@ -40,12 +40,12 @@ const LocationCard: React.FC<LocationCardProps> = ({
   className,
 }) => {
   return (
-    <Card className={cn("hover:shadow-xl transition-shadow duration-300 flex flex-col", className)}>
-      <img src={image} alt={title} className="w-full h-48 object-cover rounded-t-lg" />
-      <CardHeader className="flex-grow">
-        <div className="flex items-center justify-between mb-2">
+    <Card className={cn("flex flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl", className)}>
+      <img src={image} alt={title} className="h-40 w-full object-cover sm:h-48" loading="lazy" />
+      <CardHeader className="flex-grow space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-semibold text-gray-600">{category}</span>
-          <div className="flex gap-1">
+          <div className="flex flex-wrap gap-1">
             {badges?.map((badge, index) => (
               <span key={index} className={cn("px-2 py-1 rounded-md text-xs font-medium", badgeColors[badge.type])}>
                 {badge.text}
