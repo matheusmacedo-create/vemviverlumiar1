@@ -2,30 +2,80 @@ import React from 'react';
 import { MadeWithDyad } from '@/components/made-with-dyad';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Facebook, Instagram, Youtube } from 'lucide-react';
+import { Facebook, Instagram, Menu, X, Youtube } from 'lucide-react';
 import CategoryNavigation from './CategoryNavigation';
 import AdSenseAd from './AdSenseAd';
+import { cn } from '@/lib/utils';
 
-const Header = () => (
-  <header className="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white p-4 shadow-lg">
-    <div className="container mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-      <Link to="/" className="flex items-center gap-2 text-2xl font-bold hover:opacity-80 transition-opacity">
-        <img src="/logo.png" alt="Vem Viver Lumiar Logo" className="h-10 w-auto" />
-      </Link>
-      <nav className="flex-grow">
-        <ul className="flex flex-wrap justify-center md:justify-end items-center gap-6 text-lg">
-          <li><a href="#" className="hover:underline hover:text-gray-200 transition-colors">Locais</a></li>
-          <li><a href="#" className="hover:underline hover:text-gray-200 transition-colors">Agenda</a></li>
-          <li><a href="#" className="hover:underline hover:text-gray-200 transition-colors">Roteiros</a></li>
-          <li><a href="#" className="hover:underline hover:text-gray-200 transition-colors">App</a></li>
-        </ul>
-      </nav>
-      <Button variant="default" className="mt-4 md:mt-0 px-6 py-2 rounded-full shadow-md bg-white text-emerald-600 hover:bg-gray-100 transition-colors">
-        Baixar App
-      </Button>
-    </div>
-  </header>
-);
+const navLinks = [
+  { label: 'Locais', href: '#' },
+  { label: 'Agenda', href: '#' },
+  { label: 'Roteiros', href: '#' },
+  { label: 'App', href: '#' },
+];
+
+const Header = () => {
+  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+
+  return (
+    <header className="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-lg">
+      <div className="container mx-auto flex flex-col gap-4 px-4 py-4">
+        <div className="flex items-center justify-between gap-4">
+          <Link
+            to="/"
+            className="flex items-center gap-2 text-2xl font-bold hover:opacity-80 transition-opacity"
+          >
+            <img src="/logo.png" alt="Vem Viver Lumiar Logo" className="h-10 w-auto" />
+          </Link>
+          <div className="flex items-center gap-3 md:hidden">
+            <Button
+              variant="default"
+              className="h-10 rounded-full bg-white px-4 py-2 text-sm font-semibold text-emerald-600 shadow-md hover:bg-gray-100"
+            >
+              Baixar App
+            </Button>
+            <button
+              type="button"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              className="rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
+              aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+        <div
+          className={cn(
+            'flex-col items-center gap-4 md:flex md:flex-row md:justify-between md:gap-6',
+            isMenuOpen ? 'flex' : 'hidden md:flex',
+          )}
+        >
+          <nav className="w-full md:w-auto">
+            <ul className="flex flex-col items-center gap-3 text-base font-medium md:flex-row md:gap-6 md:text-lg">
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    className="transition-colors hover:text-gray-200 hover:underline"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <Button
+            variant="default"
+            className="hidden h-10 rounded-full bg-white px-6 py-2 text-emerald-600 shadow-md hover:bg-gray-100 md:inline-flex"
+          >
+            Baixar App
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+};
 
 const Footer = () => (
   <footer className="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white p-10 text-center shadow-inner mt-12">

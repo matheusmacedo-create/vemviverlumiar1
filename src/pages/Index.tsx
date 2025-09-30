@@ -12,18 +12,30 @@ import AdSenseAd from "@/components/AdSenseAd";
 const Index = () => {
   return (
     <Layout>
-      <div className="space-y-12 p-4 md:p-6"> {/* Adicionado p-4 md:p-6 aqui */}
+      <div className="space-y-12 p-4 md:p-6">
         {/* Hero Section */}
-        <section className="relative h-[60vh] bg-cover bg-center flex items-center justify-center text-white rounded-lg shadow-lg" style={{ backgroundImage: "url('/placeholder.svg')" }}>
+        <section
+          className="relative flex min-h-[420px] items-center justify-center overflow-hidden rounded-lg bg-cover bg-center text-white shadow-lg"
+          style={{ backgroundImage: "url('/placeholder.svg')" }}
+        >
           <div className="absolute inset-0 bg-black opacity-50 rounded-lg"></div>
-          <div className="relative z-10 text-center p-4">
-            <h1 className="text-5xl font-extrabold mb-4 leading-tight">Viva Lumiar como um local</h1>
-            <p className="text-xl mb-8 max-w-2xl mx-auto">Descubra cachoeiras secretas, prove sabores únicos e conecte-se com a essência da Serra Fluminense. Mais que um destino, uma experiência autêntica.</p>
-            <div className="flex justify-center space-x-4">
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg px-8 py-6 rounded-full shadow-lg">
+          <div className="relative z-10 max-w-3xl p-6 text-center">
+            <h1 className="mb-4 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
+              Viva Lumiar como um local
+            </h1>
+            <p className="mx-auto mb-8 max-w-2xl text-base sm:text-lg md:text-xl">
+              Descubra cachoeiras secretas, prove sabores únicos e conecte-se com a essência da Serra Fluminense. Mais que um destino,
+              uma experiência autêntica.
+            </p>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+              <Button size="lg" className="w-full rounded-full bg-accent px-8 py-6 text-base text-white shadow-lg hover:bg-accent/90 sm:w-auto sm:text-lg">
                 Descobrir agora <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <Button size="lg" variant="outline" className="text-white border-white hover:bg-white hover:text-primary text-lg px-8 py-6 rounded-full shadow-lg">
+              <Button
+                size="lg"
+                variant="outline"
+                className="w-full rounded-full border-white px-8 py-6 text-base text-white shadow-lg hover:bg-white hover:text-primary sm:w-auto sm:text-lg"
+              >
                 Baixar App
               </Button>
             </div>
@@ -38,9 +50,9 @@ const Index = () => {
           {/* Content Area */}
           <div className="space-y-12">
             {/* Seções Principais - Destaques da Semana */}
-            <section className="py-8">
-              <h2 className="text-4xl font-bold text-center mb-8">Destaques da Semana</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <section className="py-6 sm:py-8">
+              <h2 className="mb-6 text-center text-2xl font-bold sm:text-3xl md:mb-8 md:text-4xl">Destaques da Semana</h2>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
                 <LocationCard
                   image="/placeholder.svg"
                   title="Trilha da Cachoeira Secreta"
@@ -77,9 +89,9 @@ const Index = () => {
             <AdSenseAd slot="YOUR_AD_SLOT_ID_2" format="rectangle" style={{ height: '300px', maxWidth: '728px', margin: 'auto' }} />
 
             {/* Seções de Conteúdo - Locais Imperdíveis */}
-            <section className="py-8 bg-muted rounded-lg p-6">
-              <h2 className="text-4xl font-bold text-center mb-8">Locais Imperdíveis</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section className="rounded-lg bg-muted p-4 py-6 sm:p-6 sm:py-8">
+              <h2 className="mb-6 text-center text-2xl font-bold sm:text-3xl md:mb-8 md:text-4xl">Locais Imperdíveis</h2>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <LocationCard
                   image="/placeholder.svg"
                   title="Mirante do Sol Nascente"
